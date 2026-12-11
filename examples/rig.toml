@@ -1,4 +1,5 @@
-# Rig description for coldions.  Geometry values are placeholders for a quantization-axis
+# Rig description for qaxismap.  [stage] values are the real rig (KDC101 S/N, Z825B, COM4);
+# [coil] values are placeholders for a quantization-axis
 # coil pair mounted outside a vacuum chamber; replace them with the as-built numbers.
 
 [coil]
@@ -66,7 +67,7 @@ axis_gain_rel = 1e-3
 g_factor = 2.0          # S1/2 ground state
 homogeneity_half_width_mm = 0.5
 
-[simulation]            # only used by `coldions simulate`
+[simulation]            # only used by `qaxismap simulate`
 seed = 7
 true_currents = { helmholtz = 0.994, anti = 1.006 }
 ambient_field_uT = [18.0, 4.0, -38.0]

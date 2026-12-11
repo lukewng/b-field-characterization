@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from coldions.calibration import SensorCalibration, bootstrap_ellipsoid, fit_ellipsoid, fit_temperature_coefficient
+from qaxismap.calibration import SensorCalibration, bootstrap_ellipsoid, fit_ellipsoid, fit_temperature_coefficient
 
 
 def _tumble(rng, b, S, hard, n=500, noise=0.05):

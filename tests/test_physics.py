@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from coldions.physics import (
+from qaxismap.physics import (
     MU0,
     Coil,
     biot_savart_loop,

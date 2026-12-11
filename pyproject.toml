@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "coldions"
+name = "qaxismap"
 version = "0.2.0"
 description = "Automated mapping and model-based characterisation of ion-trap quantization-axis magnetic fields"
 readme = "README.md"
@@ -15,7 +15,7 @@ hardware = ["pyserial>=3.5"]
 dev = ["pytest>=7", "ruff>=0.4", "pyserial>=3.5"]
 
 [project.scripts]
-coldions = "coldions.cli:main"
+qaxismap = "qaxismap.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -26,7 +26,6 @@ addopts = "-q"
 
 [tool.ruff]
 line-length = 120
-extend-exclude = ["legacy"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]

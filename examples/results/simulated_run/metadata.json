@@ -1,7 +1,7 @@
 {
-  "software": "coldions 0.2.0",
+  "software": "qaxismap 0.2.0",
   "python": "3.13.18",
-  "started_unix": 1796999946.4581847,
+  "started_unix": 1797002476.6394274,
   "duration_s": 1193.65652173913,
   "stage": "SimulatedStage",
   "probe": "SimulatedProbe",

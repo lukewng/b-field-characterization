@@ -1,7 +1,7 @@
 """Thorlabs KDC101 K-Cube DC servo controller via the Kinesis C API (Windows).
 
-Compared with the original lab script this driver declares ctypes signatures, waits on the
-controller status bits rather than fixed sleeps, approaches every target from one direction
+Declares ctypes signatures, waits on the controller status bits rather than fixed sleeps,
+approaches every target from one direction
 to remove lead-screw backlash, enforces soft travel limits and always releases the device.
 """
 from __future__ import annotations

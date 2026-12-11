@@ -39,7 +39,7 @@ def build_datasets(cfg: RigConfig, agg: pd.DataFrame) -> list[Dataset]:
     if cfg.differential:
         return [Dataset(p.name, cfg.coil.system(p.mode), differential(agg, p.plus, p.minus, p.name), offsets=False)
                 for p in cfg.differential]
-    # Single-state scan (original workflow): one dataset with free offsets.
+    # Single-state scan (no coil switching): one dataset with free offsets.
     return [Dataset("scan", cfg.coil.system("helmholtz"), agg, offsets=True)]
 
 

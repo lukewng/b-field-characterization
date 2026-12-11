@@ -9,5 +9,5 @@ sys.path.insert(0, str(ROOT / "src"))
 
 @pytest.fixture(scope="session")
 def rig_config():
-    from coldions.config import load_config
+    from qaxismap.config import load_config
     return load_config(ROOT / "examples" / "rig.toml")

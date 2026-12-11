@@ -1,4 +1,4 @@
-"""Command-line interface: ``coldions {simulate,scan,analyze,tumble,noise}``."""
+"""Command-line interface: ``qaxismap {simulate,scan,analyze,tumble,noise}``."""
 from __future__ import annotations
 
 import argparse
@@ -131,7 +131,7 @@ def _print_report(rep):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(prog="coldions", description=__doc__)
+    p = argparse.ArgumentParser(prog="qaxismap", description=__doc__)
     p.add_argument("-v", "--verbose", action="store_true")
     sub = p.add_subparsers(dest="cmd", required=True)
 

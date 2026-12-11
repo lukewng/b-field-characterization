@@ -286,7 +286,7 @@ def fit_joint(datasets: list[Dataset], initial: ProbeModel | None = None, geomet
 
 
 def fit_scan(system: CoilSystem, data: pd.DataFrame, initial: ProbeModel | None = None, **kw) -> FitResult:
-    """Single-configuration fit with free offsets (the original lab workflow)."""
+    """Single-configuration fit with free offsets (no coil switching)."""
     return fit_joint([Dataset("scan", system, data, offsets=True)], initial=initial, **kw)
 
 

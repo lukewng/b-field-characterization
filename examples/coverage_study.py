@@ -20,9 +20,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from coldions.config import load_config  # noqa: E402
-from coldions.pipeline import analyze  # noqa: E402
-from coldions.simulate import run_simulated_campaign  # noqa: E402
+from qaxismap.config import load_config  # noqa: E402
+from qaxismap.pipeline import analyze  # noqa: E402
+from qaxismap.simulate import run_simulated_campaign  # noqa: E402
 
 HERE = Path(__file__).parent
 

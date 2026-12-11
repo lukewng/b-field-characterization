@@ -1,4 +1,4 @@
-"""coldions - automated mapping of ion-trap quantization-axis magnetic fields.
+"""qaxismap - automated mapping of ion-trap quantization-axis magnetic fields.
 
 A motorised Thorlabs actuator scans a 3-axis magnetometer along the quantization axis;
 the measured field map is calibrated, drift-corrected and fitted to a Biot-Savart model of

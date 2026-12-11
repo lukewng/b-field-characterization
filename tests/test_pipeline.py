@@ -3,10 +3,10 @@ import json
 import numpy as np
 import pytest
 
-from coldions.analysis import Dataset, aggregate, allan_deviation, fit_joint
-from coldions.model import ProbeModel
-from coldions.pipeline import analyze
-from coldions.simulate import run_simulated_campaign
+from qaxismap.analysis import Dataset, aggregate, allan_deviation, fit_joint
+from qaxismap.model import ProbeModel
+from qaxismap.pipeline import analyze
+from qaxismap.simulate import run_simulated_campaign
 
 
 def test_end_to_end_simulated_campaign_recovers_truth(tmp_path, rig_config):
@@ -33,8 +33,8 @@ def test_end_to_end_simulated_campaign_recovers_truth(tmp_path, rig_config):
 def test_single_helmholtz_scan_is_ill_conditioned(tmp_path, rig_config):
     """Documents why the rig measures the anti-Helmholtz configuration as well."""
     out, cal, _ = run_simulated_campaign(rig_config, tmp_path / "run", seed=12)
-    from coldions.pipeline import build_datasets
-    from coldions.scan import ScanResult, apply_calibration, correct_drift
+    from qaxismap.pipeline import build_datasets
+    from qaxismap.scan import ScanResult, apply_calibration, correct_drift
     df, _ = correct_drift(apply_calibration(ScanResult.load(out).acquisitions, cal))
     agg = aggregate(df)
     both = build_datasets(rig_config, agg)
@@ -45,7 +45,7 @@ def test_single_helmholtz_scan_is_ill_conditioned(tmp_path, rig_config):
 
 
 def test_fit_with_offsets_single_state():
-    from coldions.physics import coil_pair
+    from qaxismap.physics import coil_pair
     sys_ = coil_pair(0.03, 50, 1.0, separation=0.06)
     truth = ProbeModel(z0_mm=-10.0, x0_mm=0.5, off_x=20.0, off_y=-5.0, off_z=-40.0, gain=1.02)
     s = np.linspace(0, 25, 51)

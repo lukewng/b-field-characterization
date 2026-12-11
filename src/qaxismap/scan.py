@@ -165,7 +165,7 @@ class Scanner:
             aborted = True
             log.warning("scan interrupted after %d of %d acquisitions; keeping partial data", len(rows), len(seq))
         df = pd.DataFrame(rows)
-        meta = dict(software=f"coldions {__version__}", python=platform.python_version(),
+        meta = dict(software=f"qaxismap {__version__}", python=platform.python_version(),
                     started_unix=time.time(), duration_s=self.now() - t0,
                     stage=type(self.stage).__name__, probe=type(self.probe).__name__,
                     firmware=getattr(self.probe, "firmware", None), aborted=aborted)

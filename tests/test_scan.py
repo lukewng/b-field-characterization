@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from coldions.hardware.sim import SimulatedClock, SimulatedStage
-from coldions.scan import ScanPlan, ScanResult
+from qaxismap.hardware.sim import SimulatedClock, SimulatedStage
+from qaxismap.scan import ScanPlan, ScanResult
 
 
 def test_positions_include_endpoint_without_float_drift():
@@ -12,7 +12,6 @@ def test_positions_include_endpoint_without_float_drift():
 
 @pytest.mark.parametrize("step", [0.0, -0.5])
 def test_non_positive_step_rejected(step):
-    # The original notebook looped forever for a step of 0.
     with pytest.raises(ValueError):
         ScanPlan(step_mm=step).positions()
 
@@ -43,8 +42,8 @@ def test_stage_single_sided_approach_removes_backlash():
 
 
 def test_simulated_scan_save_load_roundtrip(tmp_path, rig_config):
-    from coldions.scan import Scanner
-    from coldions.simulate import build_rig
+    from qaxismap.scan import Scanner
+    from qaxismap.simulate import build_rig
 
     rig = build_rig(rig_config, seed=0)
     plan = ScanPlan(step_mm=5.0, n_samples=10, passes=1, states=("H+", "H-"), reference_every=3)
@@ -58,6 +57,6 @@ def test_simulated_scan_save_load_roundtrip(tmp_path, rig_config):
 
 
 def test_states_require_driver(rig_config):
-    from coldions.scan import Scanner
+    from qaxismap.scan import Scanner
     with pytest.raises(ValueError):
         Scanner(None, None, ScanPlan(states=("H+",)))

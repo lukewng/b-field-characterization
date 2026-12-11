@@ -19,8 +19,7 @@ class SerialFieldProbe:
     """AK09918 magnetometer + MAX6675 thermocouple behind a command/response protocol.
 
     ``acquire(n)`` sends ``ACQ n`` and collects exactly ``n`` consecutive 100 Hz samples,
-    so each burst is tied to one stage position (the original logger streamed at 1 Hz with
-    no link to where the actuator was).
+    so each burst is tied to one stage position.
     """
 
     def __init__(self, port: str, baudrate: int = 115200, timeout_s: float = 2.0):
@@ -30,7 +29,7 @@ class SerialFieldProbe:
         time.sleep(2.0)  # most Arduinos reset when the port opens
         self._ser.reset_input_buffer()
         ident = self.query("ID?")
-        if not isinstance(ident, dict) or ident.get("id") != "coldions-field-probe":
+        if not isinstance(ident, dict) or ident.get("id") != "qaxismap-field-probe":
             raise ProbeError(f"unexpected device identity: {ident!r}")
         self.firmware = ident.get("fw")
         self.lsb_ut = float(ident.get("lsb_uT", 0.15))

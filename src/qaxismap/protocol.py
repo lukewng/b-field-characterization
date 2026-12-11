@@ -1,11 +1,11 @@
 """Parsing of the serial lines produced by the field-probe firmware.
 
-Three formats are understood so that data from every firmware generation can be loaded:
+Three line formats are understood:
 
 * current firmware (``firmware/field_probe``): JSON with raw counts, e.g.
   ``{"k": 3, "t_us": 123456, "raw": [-12, 40, 3301], "ovf": 0}``
-* legacy JSON from ``legacy/imu.ino``: ``{"i": 0, "X": -1.8, "Y": 6.0, "Z": 495.3}``
-* legacy compact text: ``T25.25x-1y10z49``
+* streaming JSON in uT: ``{"i": 0, "X": -1.8, "Y": 6.0, "Z": 495.3}``
+* compact text: ``T25.25x-1y10z49``
 """
 from __future__ import annotations
 

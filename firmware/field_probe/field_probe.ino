@@ -1,9 +1,9 @@
-// coldions field probe firmware (Arduino Uno/Nano/Mega)
+// qaxismap field probe firmware (Arduino Uno/Nano/Mega)
 //
 // AK09918 3-axis magnetometer (Grove IMU 9DOF, I2C) + MAX6675 thermocouple (bit-banged SPI).
 // Command/response protocol at 115200 baud, newline-terminated:
 //
-//   ID?        -> {"id":"coldions-field-probe","fw":"1.0.0","lsb_uT":0.15}
+//   ID?        -> {"id":"qaxismap-field-probe","fw":"1.0.0","lsb_uT":0.15}
 //   ACQ <n>    -> n x {"k":i,"t_us":micros,"raw":[x,y,z],"ovf":0|1}
 //                 then {"done":n,"temp_c":T,"dor":overruns}
 //   TEMP?      -> {"temp_c":T}
@@ -89,7 +89,7 @@ void acquire(long n) {
 
 void handle(char *cmd) {
   if (strcmp(cmd, "ID?") == 0) {
-    Serial.print(F("{\"id\":\"coldions-field-probe\",\"fw\":\""));
+    Serial.print(F("{\"id\":\"qaxismap-field-probe\",\"fw\":\""));
     Serial.print(FW_VERSION);
     Serial.println(F("\",\"lsb_uT\":0.15}"));
   } else if (strncmp(cmd, "ACQ ", 4) == 0) {
