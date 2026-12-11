@@ -1,4 +1,4 @@
-# cold-ions
+# b-field characterization
 
 `qaxismap`: maps the quantization-axis field of an ion trap. a Thorlabs Z825B (KDC101) steps an AK09918 magnetometer
 25 mm along the axis, the coils are switched H± / anti-H± at every point, and the map is fitted jointly to an exact
