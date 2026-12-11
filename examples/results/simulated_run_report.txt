@@ -1,0 +1,51 @@
+simulated scan written to examples/results/simulated_run (21.5 min of virtual lab time)
+
+Fit parameters
+     parameter       value      stderr unit  systematic
+         x0_mm    0.899399 0.000942148   mm 0.000842953
+         y0_mm   -0.599691  0.00100165   mm 0.000911825
+         z0_mm    -13.0979 0.000354898   mm   0.0027357
+        tilt_x   0.0119335  7.0415e-05  rad 1.58429e-05
+        tilt_y -0.00795929 6.64696e-05  rad  1.0376e-05
+         rot_a    0.021658  7.9474e-06  rad  0.00032059
+         rot_b  -0.0134869 7.57087e-06  rad 0.000299149
+helmholtz:gain    0.994772 7.34539e-06       0.00937094
+     anti:gain     1.00693 5.15877e-05       0.00943725
+
+chi2/dof = 0.957  (dof 297), condition number 146
+
+Experiment vs simulation
+  dataset  points  design_rms_uT  design_chi2_red  fit_rms_uT  fit_chi2_red  max_abs_field_uT
+helmholtz      51        9.53545          85255.1   0.0340305       1.09788           658.357
+     anti      51         8.9304          52883.4    0.033396      0.759522           246.073
+
+Derived quantities
+{
+  "helmholtz": {
+    "center_field_uT": 609.9223211701335,
+    "center_field_uT_err": 0.004503661869402094,
+    "center_field_G": 6.099223211701335,
+    "center_field_G_err": 4.5036618694020936e-05,
+    "effective_current_A": 0.9947716806429018,
+    "larmor_MHz": 17.073238376908538,
+    "larmor_MHz_err": 0.0001260686648060007,
+    "homogeneity_ptp_ppm": 117.43989634751703,
+    "homogeneity_window_mm": 1.0,
+    "axial_curvature_uT_per_mm2": 0.5730409896400754,
+    "center_field_uT_syst": 5.745582641713282,
+    "center_field_G_syst": 0.05745582641713282,
+    "larmor_MHz_syst": 0.16083310718650623
+  },
+  "scan_axis_misalignment_mrad": {
+    "tilt_x": 11.933536551296676,
+    "tilt_x_err": 0.07041499061002483,
+    "tilt_y": -7.9592928081297085,
+    "tilt_y_err": 0.06646956528779026,
+    "total": 14.34432419553738
+  },
+  "stage_position_of_coil_center_mm": {
+    "value": 13.097903034940416,
+    "err": 0.0003548977071617229,
+    "syst": 0.0027356985844485004
+  }
+}

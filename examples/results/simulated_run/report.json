@@ -1,0 +1,138 @@
+{
+  "config": "examples/rig.toml",
+  "calibrated": true,
+  "fit": {
+    "success": true,
+    "message": "`xtol` termination condition is satisfied.",
+    "chi2": 284.1830772168651,
+    "dof": 297,
+    "chi2_red": 0.9568453778345627,
+    "birge_ratio": 1.0,
+    "condition_number": 145.8097009494405,
+    "parameters": [
+      {
+        "parameter": "x0_mm",
+        "value": 0.8993990483151726,
+        "stderr": 0.0009421478595577385,
+        "unit": "mm",
+        "systematic": 0.000842952996909436,
+        "total": 0.0012642042336061953
+      },
+      {
+        "parameter": "y0_mm",
+        "value": -0.5996907438960266,
+        "stderr": 0.0010016453288140266,
+        "unit": "mm",
+        "systematic": 0.0009118246163732517,
+        "total": 0.0013545174401827342
+      },
+      {
+        "parameter": "z0_mm",
+        "value": -13.097903034940416,
+        "stderr": 0.0003548977071617229,
+        "unit": "mm",
+        "systematic": 0.0027356985844485004,
+        "total": 0.002758622686686633
+      },
+      {
+        "parameter": "tilt_x",
+        "value": 0.011933536551296677,
+        "stderr": 7.041499061002483e-05,
+        "unit": "rad",
+        "systematic": 1.5842906825332468e-05,
+        "total": 7.21752630704319e-05
+      },
+      {
+        "parameter": "tilt_y",
+        "value": -0.007959292808129709,
+        "stderr": 6.646956528779025e-05,
+        "unit": "rad",
+        "systematic": 1.0375964849991532e-05,
+        "total": 6.727454017766358e-05
+      },
+      {
+        "parameter": "rot_a",
+        "value": 0.021657990141937807,
+        "stderr": 7.947402503110032e-06,
+        "unit": "rad",
+        "systematic": 0.000320590365294296,
+        "total": 0.0003206888578140447
+      },
+      {
+        "parameter": "rot_b",
+        "value": -0.013486933401058922,
+        "stderr": 7.570868086883846e-06,
+        "unit": "rad",
+        "systematic": 0.000299149092896102,
+        "total": 0.0002992448793616186
+      },
+      {
+        "parameter": "helmholtz:gain",
+        "value": 0.9947716806429018,
+        "stderr": 7.345386668475564e-06,
+        "unit": "",
+        "systematic": 0.00937093577720612,
+        "total": 0.009370938656037983
+      },
+      {
+        "parameter": "anti:gain",
+        "value": 1.0069326935462937,
+        "stderr": 5.158768272467321e-05,
+        "unit": "",
+        "systematic": 0.009437246034642141,
+        "total": 0.009437387032827345
+      }
+    ],
+    "strong_correlations": []
+  },
+  "experiment_vs_simulation": [
+    {
+      "dataset": "helmholtz",
+      "points": 51,
+      "design_rms_uT": 9.53545323038115,
+      "design_chi2_red": 85255.06945005499,
+      "fit_rms_uT": 0.03403052206575092,
+      "fit_chi2_red": 1.0978838278557765,
+      "max_abs_field_uT": 658.35659178393
+    },
+    {
+      "dataset": "anti",
+      "points": 51,
+      "design_rms_uT": 8.930398648107444,
+      "design_chi2_red": 52883.38718340689,
+      "fit_rms_uT": 0.03339595823744657,
+      "fit_chi2_red": 0.759521905587786,
+      "max_abs_field_uT": 246.07259138832697
+    }
+  ],
+  "derived": {
+    "helmholtz": {
+      "center_field_uT": 609.9223211701335,
+      "center_field_uT_err": 0.004503661869402094,
+      "center_field_G": 6.099223211701335,
+      "center_field_G_err": 4.5036618694020936e-05,
+      "effective_current_A": 0.9947716806429018,
+      "larmor_MHz": 17.073238376908538,
+      "larmor_MHz_err": 0.0001260686648060007,
+      "homogeneity_ptp_ppm": 117.43989634751703,
+      "homogeneity_window_mm": 1.0,
+      "axial_curvature_uT_per_mm2": 0.5730409896400754,
+      "center_field_uT_syst": 5.745582641713282,
+      "center_field_G_syst": 0.05745582641713282,
+      "larmor_MHz_syst": 0.16083310718650623
+    },
+    "scan_axis_misalignment_mrad": {
+      "tilt_x": 11.933536551296676,
+      "tilt_x_err": 0.07041499061002483,
+      "tilt_y": -7.9592928081297085,
+      "tilt_y_err": 0.06646956528779026,
+      "total": 14.34432419553738
+    },
+    "stage_position_of_coil_center_mm": {
+      "value": 13.097903034940416,
+      "err": 0.0003548977071617229,
+      "syst": 0.0027356985844485004
+    }
+  },
+  "max_drift_corrected_uT": 0.4673945508433235
+}

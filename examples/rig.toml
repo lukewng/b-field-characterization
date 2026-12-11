@@ -1,0 +1,73 @@
+# Rig description for coldions.  Geometry values are placeholders for a quantization-axis
+# coil pair mounted outside a vacuum chamber; replace them with the as-built numbers.
+
+[coil]
+radius_mm = 50.0        # mean winding radius
+n_turns = 80
+separation_mm = 110.0   # centre-to-centre; > radius because the coils sit outside the chamber
+current_a = 1.0         # nominal |I| for every state
+length_mm = 10.0        # axial extent of each winding pack
+thickness_mm = 8.0      # radial build of each winding pack
+n_radial = 3            # filament discretisation of the winding pack
+n_axial = 3
+axis = [0.0, 0.0, 1.0]
+
+[stage]                 # Thorlabs Z825B on a KDC101
+serial = "27005881"
+backlash_mm = 0.05
+min_mm = 0.0
+max_mm = 25.0
+
+[probe]                 # Arduino running firmware/field_probe
+port = "COM4"
+baudrate = 115200
+
+[driver]                # SCPI supply + polarity relay; commands depend on your hardware
+port = "COM5"
+settle_s = 0.5
+[driver.states]
+"H+" = ["INST CH1", "CURR 1.000", "OUTP ON", "INST CH2", "VOLT 0", "INST CH3", "VOLT 0"]
+"H-" = ["INST CH1", "CURR 1.000", "OUTP ON", "INST CH2", "VOLT 5", "INST CH3", "VOLT 5"]
+"A+" = ["INST CH1", "CURR 1.000", "OUTP ON", "INST CH2", "VOLT 0", "INST CH3", "VOLT 5"]
+"A-" = ["INST CH1", "CURR 1.000", "OUTP ON", "INST CH2", "VOLT 5", "INST CH3", "VOLT 0"]
+
+[scan]
+start_mm = 0.0
+stop_mm = 25.0
+step_mm = 0.5
+n_samples = 50          # 0.5 s at 100 Hz per state per point
+settle_s = 0.5
+order = "interleaved"
+passes = 2
+bidirectional = true
+reference_mm = 12.5
+reference_every = 10
+states = ["H+", "H-", "A+", "A-"]
+
+[analysis]
+# Half-differences between coil states.  "anti" (gradient) data pins down the probe
+# geometry; "helmholtz" data measures the field the ion sees.
+differential = [
+  { name = "helmholtz", plus = "H+", minus = "H-", mode = "helmholtz" },
+  { name = "anti", plus = "A+", minus = "A-", mode = "anti" },
+]
+# Design (as-intended) probe placement: sensor at the coil centre when the stage is at 12.5 mm.
+nominal_probe = { z0_mm = -12.5 }
+
+[systematics]           # 1-sigma uncertainty of each analysis assumption
+stage_scale_rel = 2e-4
+coil_radius_mm = 0.25
+coil_separation_mm = 0.5
+field_scale_rel = 5e-3
+cross_axis_mrad = 1.0      # used only when the calibration file has no bootstrap estimate
+axis_gain_rel = 1e-3
+
+[ion]
+g_factor = 2.0          # S1/2 ground state
+homogeneity_half_width_mm = 0.5
+
+[simulation]            # only used by `coldions simulate`
+seed = 7
+true_currents = { helmholtz = 0.994, anti = 1.006 }
+ambient_field_uT = [18.0, 4.0, -38.0]
+true_probe = { gain = 1.0, x0_mm = 0.9, y0_mm = -0.6, z0_mm = -13.1, tilt_x = 0.012, tilt_y = -0.008, rot_a = 0.021, rot_b = -0.014, off_x = 18.0, off_y = 4.0, off_z = -38.0 }

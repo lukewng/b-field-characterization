@@ -1,0 +1,56 @@
+{
+  "software": "coldions 0.2.0",
+  "python": "3.13.18",
+  "started_unix": 1796999946.4581847,
+  "duration_s": 1193.65652173913,
+  "stage": "SimulatedStage",
+  "probe": "SimulatedProbe",
+  "firmware": null,
+  "aborted": false,
+  "simulated_truth": {
+    "gain": 1.0,
+    "x0_mm": 0.9,
+    "y0_mm": -0.6,
+    "z0_mm": -13.1,
+    "tilt_x": 0.012,
+    "tilt_y": -0.008,
+    "rot_a": 0.021,
+    "rot_b": -0.014,
+    "off_x": 18.0,
+    "off_y": 4.0,
+    "off_z": -38.0,
+    "rot_c": 0.0,
+    "direction": 1.0,
+    "kappa_ut_per_k": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "t_ref_c": 25.0,
+    "extra": {}
+  },
+  "simulated_currents": {
+    "helmholtz": 0.994,
+    "anti": 1.006
+  },
+  "plan": {
+    "start_mm": 0.0,
+    "stop_mm": 25.0,
+    "step_mm": 0.5,
+    "n_samples": 50,
+    "settle_s": 0.5,
+    "order": "interleaved",
+    "passes": 2,
+    "bidirectional": true,
+    "reference_mm": 12.5,
+    "reference_every": 10,
+    "states": [
+      "H+",
+      "H-",
+      "A+",
+      "A-"
+    ],
+    "seed": 0,
+    "notes": ""
+  }
+}
