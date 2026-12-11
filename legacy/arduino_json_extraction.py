@@ -1,29 +1,32 @@
-import serial
-import json
+"""Read N JSON magnetometer lines from the Arduino and save them.
 
-# Open the serial port (replace 'COM3' with your Arduino's port)
-ser = serial.Serial('/dev/cu.usbmodem102', 9600)  # Adjust 'COM3' to match your port
+Usage: python arduino_json_extraction.py PORT [N]
+Fixes: the port was hard-coded to one Mac's device name, N was hard-coded to 3 (while the
+comment said 10), and the port was not closed if decoding raised an error.
+"""
+import json
+import sys
+
+import serial
+
+port = sys.argv[1] if len(sys.argv) > 1 else "COM4"
+n = int(sys.argv[2]) if len(sys.argv) > 2 else 3
 data_list = []
 
-try:
-    while True:
-        if ser.in_waiting > 0:
-            line = ser.readline().decode('utf-8').strip()
+with serial.Serial(port, 9600, timeout=5) as ser:
+    try:
+        while len(data_list) < n:
+            line = ser.readline().decode("utf-8", errors="replace").strip()
+            if not line.startswith("{"):
+                continue  # e.g. "Waiting Sensor"
             try:
                 data = json.loads(line)
-                data_list.append(data)
-                print(data)
             except json.JSONDecodeError:
-                pass
+                continue
+            data_list.append(data)
+            print(data)
+    except KeyboardInterrupt:
+        pass
 
-            # Stop after n readings
-            if len(data_list) >= 3:  # Replace 10 with your desired number of readings
-                break
-except KeyboardInterrupt:
-    pass
-finally:
-    ser.close()
-
-# Save data to a JSON file
-with open('magnetometer_data.json', 'w') as json_file:
+with open("magnetometer_data.json", "w") as json_file:
     json.dump(data_list, json_file, indent=4)
